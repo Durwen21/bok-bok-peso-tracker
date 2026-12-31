@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.env.local
+*.local
+.vscode/*
+!.vscode/extensions.json
+supabase/.temp
+supabase/.branches
+e2e/artifacts
+e2e/shots

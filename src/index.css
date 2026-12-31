@@ -1,0 +1,730 @@
+@import "tailwindcss";
+@import "@fontsource-variable/nunito/index.css";
+@import "@fontsource-variable/fredoka/index.css";
+
+/* ------------------------------------------------------------------
+   Design tokens. Components use semantic tokens
+   only; raw hex lives here and nowhere else.
+   Plushie / clay look, coloured
+   to pastel avocado green with a warm apricot accent.
+   ------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+  --paper: #f1f6e8;
+  --surface: #fbfdf7;
+  --raised: #ffffff;
+  --sunken: #e3ecd3;
+  --ink: #27311e;
+  --ink-2: #4f5c43;
+  --ink-3: #5e6b52;
+  --rule: #d5e0c4;
+  --edge: #7f8f6e;
+
+  --avo: #4e7a1d;
+  --on-avo: #ffffff;
+  --avo-hover: #3e6416;
+  --avo-edge: #35560f; /* bottom edge of primary clay buttons */
+  --avo-mid: #8fbf4d;
+  --avo-soft: #cbe5a0;
+  --avo-tint: #edf6dd;
+  --hero-from: #528021;
+  --hero-to: #3f6616;
+  --on-hero: #ffffff;
+  --hero-scrim: rgba(20, 40, 5, 0.22);
+
+  --apricot: #ffb27a;
+  --on-apricot: #27311e;
+  --apricot-deep: #a9520c;
+  --apricot-edge: #a9520c; /* bottom edge of the Add button */
+  --apricot-tint: #ffe9d6;
+
+  --leaf: #1b7455;
+  --amber: #7f5a00;
+  --plum: #7b3a6b;
+  --danger: #b3261e;
+  --danger-edge: #8c1d17;
+  --leaf-tint: #d9f0e4;
+  --amber-tint: #fbebb8;
+  --plum-tint: #f0deeb;
+  --danger-tint: #f9deda;
+
+  --chart-1: #4e7a1d;
+  --chart-2: #628f2a;
+  --chart-3: #78993a;
+  --chart-muted: #7f8f6e;
+  --chart-b: #c8691a;
+  --chart-c: #7a5233;
+  /* Part-of-whole (donut) categorical slots: validated with the dataviz validator against --surface,
+     adjacent and wrap-around pairs. Order is fixed; never reorder or cycle. */
+  --viz-1: #2a78d6;
+  --viz-2: #eb6834;
+  --viz-3: #1baf7a;
+  --viz-4: #eda100;
+  --viz-5: #e87ba4;
+  --viz-other: #7f8f6e;
+
+  --scrim: rgba(24, 34, 14, 0.5);
+
+  /* page washes */
+  --wash-1: #fde6d2;
+  --wash-2: #f7f1c6;
+  --wash-3: #ddefc8;
+
+  /* clay elevation: one drop shadow + one top highlight */
+  --clay: 0 8px 18px rgba(70, 95, 40, 0.16), inset 0 2px 3px rgba(255, 255, 255, 0.85);
+  --clay-press: inset 0 4px 10px rgba(70, 95, 40, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+  --soft: 0 8px 18px rgba(70, 95, 40, 0.14);
+  --hero-shadow: 0 16px 34px rgba(63, 102, 22, 0.38), inset 0 2px 4px rgba(255, 255, 255, 0.35),
+    inset 0 -10px 22px rgba(30, 55, 10, 0.25);
+  --mascot-shadow: drop-shadow(0 10px 14px rgba(40, 60, 20, 0.28));
+
+  --dur-press: 90ms;
+  --dur-base: 180ms;
+  --dur-sheet-in: 280ms;
+  --dur-sheet-out: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #12170e;
+    --surface: #1a2114;
+    --raised: #232b1c;
+    --sunken: #0c100a;
+    --ink: #edf3e0;
+    --ink-2: #b9c5a8;
+    --ink-3: #9daa8c;
+    --rule: #2e3925;
+    --edge: #78886a;
+    --avo: #a8d45f;
+    --on-avo: #12170e;
+    --avo-hover: #bfe27e;
+    --avo-edge: #6e9a2c;
+    --avo-mid: #7fb23f;
+    --avo-soft: #3c5a1e;
+    --avo-tint: #243319;
+    --hero-from: #34521a;
+    --hero-to: #27410f;
+    --on-hero: #f2f8e6;
+    --hero-scrim: rgba(0, 0, 0, 0.22);
+    --apricot: #ffb784;
+    --on-apricot: #27311e;
+    --apricot-deep: #ffb784;
+    --apricot-edge: #c27a3e;
+    --apricot-tint: #3a2616;
+    --leaf: #6fd0a6;
+    --amber: #e6be55;
+    --plum: #d9a0cb;
+    --danger: #f2877f;
+    --danger-edge: #b4544d;
+    --leaf-tint: #16332a;
+    --amber-tint: #33290f;
+    --plum-tint: #33202f;
+    --danger-tint: #3a1e1c;
+    --chart-1: #a8d45f;
+    --chart-2: #86b046;
+    --chart-3: #6e9438;
+    --chart-muted: #8a987c;
+    --chart-b: #ffb784;
+    --chart-c: #c9a07a;
+    --viz-1: #3987e5;
+    --viz-2: #d95926;
+    --viz-3: #199e70;
+    --viz-4: #c98500;
+    --viz-5: #d55181;
+    --viz-other: #8a987c;
+    --scrim: rgba(0, 0, 0, 0.62);
+    --wash-1: #12170e;
+    --wash-2: #12170e;
+    --wash-3: #12170e;
+    --clay: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --clay-press: inset 0 3px 8px rgba(0, 0, 0, 0.45);
+    --soft: 0 6px 14px rgba(0, 0, 0, 0.3);
+    --hero-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --mascot-shadow: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #12170e;
+  --surface: #1a2114;
+  --raised: #232b1c;
+  --sunken: #0c100a;
+  --ink: #edf3e0;
+  --ink-2: #b9c5a8;
+  --ink-3: #9daa8c;
+  --rule: #2e3925;
+  --edge: #78886a;
+  --avo: #a8d45f;
+  --on-avo: #12170e;
+  --avo-hover: #bfe27e;
+  --avo-edge: #6e9a2c;
+  --avo-mid: #7fb23f;
+  --avo-soft: #3c5a1e;
+  --avo-tint: #243319;
+  --hero-from: #34521a;
+  --hero-to: #27410f;
+  --on-hero: #f2f8e6;
+  --hero-scrim: rgba(0, 0, 0, 0.22);
+  --apricot: #ffb784;
+  --on-apricot: #27311e;
+  --apricot-deep: #ffb784;
+  --apricot-edge: #c27a3e;
+  --apricot-tint: #3a2616;
+  --leaf: #6fd0a6;
+  --amber: #e6be55;
+  --plum: #d9a0cb;
+  --danger: #f2877f;
+  --danger-edge: #b4544d;
+  --leaf-tint: #16332a;
+  --amber-tint: #33290f;
+  --plum-tint: #33202f;
+  --danger-tint: #3a1e1c;
+  --chart-1: #a8d45f;
+  --chart-2: #86b046;
+  --chart-3: #6e9438;
+  --chart-muted: #8a987c;
+  --chart-b: #ffb784;
+  --chart-c: #c9a07a;
+  --viz-1: #3987e5;
+  --viz-2: #d95926;
+  --viz-3: #199e70;
+  --viz-4: #c98500;
+  --viz-5: #d55181;
+  --viz-other: #8a987c;
+  --scrim: rgba(0, 0, 0, 0.62);
+  --wash-1: #12170e;
+  --wash-2: #12170e;
+  --wash-3: #12170e;
+  --clay: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --clay-press: inset 0 3px 8px rgba(0, 0, 0, 0.45);
+  --soft: 0 6px 14px rgba(0, 0, 0, 0.3);
+  --hero-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --mascot-shadow: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-edge: var(--edge);
+  --color-avo: var(--avo);
+  --color-on-avo: var(--on-avo);
+  --color-avo-hover: var(--avo-hover);
+  --color-avo-mid: var(--avo-mid);
+  --color-avo-soft: var(--avo-soft);
+  --color-avo-tint: var(--avo-tint);
+  --color-on-hero: var(--on-hero);
+  --color-apricot: var(--apricot);
+  --color-on-apricot: var(--on-apricot);
+  --color-apricot-deep: var(--apricot-deep);
+  --color-apricot-tint: var(--apricot-tint);
+  --color-leaf: var(--leaf);
+  --color-amber: var(--amber);
+  --color-plum: var(--plum);
+  --color-danger: var(--danger);
+  --color-leaf-tint: var(--leaf-tint);
+  --color-amber-tint: var(--amber-tint);
+  --color-plum-tint: var(--plum-tint);
+  --color-danger-tint: var(--danger-tint);
+
+  --font-sans: "Nunito Variable", ui-rounded, system-ui, sans-serif;
+  --font-display: "Fredoka Variable", ui-rounded, system-ui, sans-serif;
+
+  /* Radius scale */
+  --radius-xs: 8px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 30px;
+}
+
+/* Base rules live in @layer base so Tailwind utilities (outline-none, etc.) can override them. */
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background:
+      radial-gradient(900px 600px at 12% -8%, var(--wash-1) 0%, transparent 60%),
+      radial-gradient(800px 700px at 105% 8%, var(--wash-2) 0%, transparent 55%),
+      radial-gradient(700px 700px at 60% 115%, var(--wash-3) 0%, transparent 55%),
+      var(--paper);
+    background-repeat: no-repeat;
+  }
+  #root {
+    min-height: 100dvh;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Money: Nunito (it has ₱ and tabular digits; Fredoka has neither), always */
+.money {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  white-space: nowrap;
+}
+
+/* One visible focus treatment everywhere; utilities may override it */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--avo);
+    outline-offset: 2px;
+  }
+
+  button,
+  [role="button"],
+  a,
+  select,
+  summary {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  /* Native option lists are drawn by the OS: give them the theme's own colours so they stay readable in dark mode */
+  select {
+    color-scheme: inherit;
+  }
+  option {
+    background: var(--surface);
+    color: var(--ink);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Clay components
+   ------------------------------------------------------------------ */
+@layer components {
+  .panel {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    box-shadow: var(--clay);
+  }
+
+  /* One saturated avocado card per screen at most */
+  .hero {
+    position: relative;
+    color: var(--on-hero);
+    background: linear-gradient(155deg, var(--hero-from), var(--hero-to));
+    border-radius: var(--radius-lg);
+    padding: 22px 22px 20px;
+    box-shadow: var(--hero-shadow);
+  }
+  .hero-chip {
+    background: var(--hero-scrim);
+    border-radius: 14px;
+    padding: 9px 12px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--raised);
+    box-shadow: var(--soft);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 13px;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  .pill-apricot {
+    background: var(--apricot-tint);
+    color: var(--apricot-deep);
+    box-shadow: none;
+  }
+
+  /* Chunky clay buttons: a coloured bottom edge that sinks on press */
+  .btn {
+    --edge-col: var(--rule);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: var(--radius-md);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: 0 5px 0 var(--edge-col);
+    transition: transform var(--dur-press) ease, box-shadow var(--dur-press) ease, background var(--dur-base) ease;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 var(--edge-col);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    --edge-col: var(--avo-edge);
+    background: var(--avo);
+    color: var(--on-avo);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--avo-hover);
+  }
+  .btn-accent {
+    --edge-col: var(--apricot-edge);
+    background: var(--apricot);
+    color: var(--on-apricot);
+  }
+  .btn-secondary {
+    --edge-col: var(--rule);
+    background: var(--raised);
+    color: var(--ink);
+    outline: 2px solid var(--edge);
+    outline-offset: -2px;
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--sunken);
+  }
+  .btn-secondary:focus-visible {
+    outline: 2px solid var(--avo);
+    outline-offset: 2px;
+  }
+  .btn-danger {
+    --edge-col: var(--rule);
+    background: var(--raised);
+    color: var(--danger);
+    outline: 2px solid var(--danger);
+    outline-offset: -2px;
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: var(--danger-tint);
+  }
+  .btn-danger:focus-visible {
+    outline-offset: 2px;
+  }
+  .btn-danger-solid {
+    --edge-col: var(--danger-edge);
+    background: var(--danger);
+    color: var(--paper);
+  }
+  .btn-text {
+    min-height: 44px;
+    padding: 0 8px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--avo);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .btn-text:hover {
+    text-decoration: underline;
+  }
+  .btn-text:active:not(:disabled) {
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Raised pad with a sinking bottom edge (keypad keys, tiles) */
+  .key {
+    background: var(--raised);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 3px 0 var(--rule), var(--soft);
+    transition: transform var(--dur-press) ease, box-shadow var(--dur-press) ease;
+  }
+  .key:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 var(--rule), var(--soft);
+  }
+
+  /* Category tile */
+  .tile {
+    background: var(--raised);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    box-shadow: var(--soft);
+    color: var(--ink-2);
+    transition: transform var(--dur-press) ease, background var(--dur-base) ease;
+  }
+  .tile:active {
+    transform: translateY(2px);
+  }
+  .tile[aria-pressed="true"] {
+    border-color: var(--avo);
+    background: var(--avo-tint);
+    color: var(--ink);
+  }
+
+  /* Inputs */
+  .field {
+    min-height: 48px;
+    width: 100%;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--edge);
+    background: var(--raised);
+    padding: 0 14px;
+    font-size: 16px; /* >= 16px: no iOS zoom on focus */
+    font-weight: 700;
+    color: var(--ink);
+    transition: border-color var(--dur-base) ease, box-shadow var(--dur-base) ease;
+  }
+  .field::placeholder {
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+  .field:focus-visible {
+    border-color: var(--avo);
+    outline: none;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--avo) 22%, transparent);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+  .amount-field {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 4px 16px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--edge);
+    background: var(--raised);
+    box-shadow: var(--clay-press);
+    transition: border-color var(--dur-base) ease, box-shadow var(--dur-base) ease;
+  }
+  .amount-field:focus-within {
+    border-color: var(--avo);
+    box-shadow: var(--clay-press), 0 0 0 4px color-mix(in srgb, var(--avo) 22%, transparent);
+  }
+  .amount-field.is-invalid {
+    border-color: var(--danger);
+  }
+
+  .segmented {
+    display: flex;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--sunken);
+    box-shadow: var(--clay-press);
+  }
+  .segmented button {
+    min-height: 44px;
+    flex: 1;
+    border-radius: 999px;
+    padding: 0 12px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--ink-2);
+    transition: background var(--dur-base) ease, color var(--dur-base) ease;
+  }
+  .segmented button[aria-checked="true"] {
+    background: var(--raised);
+    color: var(--ink);
+    box-shadow: var(--soft);
+  }
+
+  /* Transaction row */
+  .tx-row {
+    background: var(--paper);
+    border: 1.5px solid var(--rule);
+    border-left: 4px solid var(--edge);
+    border-radius: var(--radius-sm);
+    transition: background var(--dur-press) ease, transform var(--dur-press) ease;
+  }
+  .tx-row:hover,
+  .tx-row:active {
+    background: var(--sunken);
+  }
+  .tx-row:active {
+    transform: translateY(1px);
+  }
+  .tx-income {
+    border-left-color: var(--leaf);
+  }
+  .tx-transfer {
+    border-left-style: dashed;
+    border-left-color: var(--ink-3);
+  }
+  .tx-fee {
+    border-radius: 999px;
+    background: var(--sunken);
+    padding: 1px 8px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+
+  /* Budget / progress bar: inset track (v0.2) */
+  .bar {
+    height: 14px;
+    border-radius: 999px;
+    background: var(--sunken);
+    box-shadow: var(--clay-press);
+    overflow: hidden;
+  }
+
+  /* Bottom nav + the apricot Add button */
+  .fab {
+    display: flex;
+    width: 56px;
+    height: 56px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: var(--apricot);
+    color: var(--on-apricot);
+    box-shadow: 0 5px 0 var(--apricot-edge), 0 10px 16px rgba(70, 95, 40, 0.18);
+    transition: transform var(--dur-press) ease, box-shadow var(--dur-press) ease;
+  }
+  .fab:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 var(--apricot-edge), 0 3px 8px rgba(70, 95, 40, 0.18);
+  }
+  .nav-bar {
+    background: var(--surface);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    box-shadow: 0 -6px 18px rgba(70, 95, 40, 0.12), inset 0 2px 3px rgba(255, 255, 255, 0.5);
+  }
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 50%;
+    border: 2.5px solid var(--raised);
+    object-fit: cover;
+    object-position: 50% 18%;
+    box-shadow: var(--clay);
+    background: linear-gradient(160deg, var(--apricot-tint), var(--avo-tint));
+  }
+
+  /* Bank / e-wallet initials on a rounded square. */
+  .logo-tile {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 28%;
+    background: var(--avo-tint);
+    color: var(--avo);
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1;
+    box-shadow: var(--soft);
+  }
+
+  .icon-btn {
+    display: flex;
+    width: 46px;
+    height: 46px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: var(--raised);
+    box-shadow: var(--clay);
+    color: var(--avo);
+    transition: box-shadow var(--dur-press) ease;
+  }
+  .icon-btn:active {
+    box-shadow: var(--clay-press);
+  }
+}
+
+/* Accounting total rule: single above, double below */
+.total-rule {
+  border-top: 1px solid var(--ink);
+  border-bottom: 3px double var(--ink);
+}
+
+/* Over-budget overflow pattern (v0.2) kept here so the token system owns it */
+.hatch-plum {
+  background-image: repeating-linear-gradient(45deg, var(--plum) 0 2px, transparent 2px 4px);
+}
+
+/* Sheet / panel motion — transform + opacity only */
+@keyframes sheet-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes sheet-right {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes menu-in {
+  from { transform: translateY(10px) scale(0.96); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes saved-row {
+  from { background-color: var(--leaf-tint); }
+  to { background-color: var(--paper); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.anim-sheet { animation: sheet-up var(--dur-sheet-in) var(--ease-out); }
+.anim-scrim { animation: fade-in var(--dur-base) var(--ease-out); }
+.anim-saved { animation: saved-row 600ms var(--ease-out); }
+.anim-menu { animation: menu-in var(--dur-base) var(--ease-out); transform-origin: 50% 100%; }
+@media (min-width: 1024px) {
+  .anim-sheet { animation-name: sheet-right; }
+}
+
+/* Screen arrival: children rise once, staggered. Plays on mount only. */
+.rise > * {
+  animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.rise > *:nth-child(1) { animation-delay: 0.02s; }
+.rise > *:nth-child(2) { animation-delay: 0.08s; }
+.rise > *:nth-child(3) { animation-delay: 0.14s; }
+.rise > *:nth-child(4) { animation-delay: 0.2s; }
+.rise > *:nth-child(5) { animation-delay: 0.26s; }
+.rise > *:nth-child(n + 6) { animation-delay: 0.32s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.001ms !important;
+  }
+  /* press feedback is kept: it is 90ms and tells the user the tap landed */
+  .btn, .key, .fab, .tile, .tx-row { transition-duration: var(--dur-press) !important; }
+}
+
+/* Skeletons are only mounted while a request is in flight (no idle animation) */
+.skeleton {
+  background: var(--sunken);
+  border-radius: var(--radius-xs);
+}
+.skeleton-on-hero {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-xs);
+}
