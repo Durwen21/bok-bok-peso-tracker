@@ -68,6 +68,7 @@ These found two bugs while this version was being prepared. Marking a weekly pay
 - It doesn't connect to banks or e-wallets. You type each entry.
 - Accounts show initials, not bank logos, because the logos belong to the banks. Subscription logos come from [Simple Icons](https://simpleicons.org) and [Lobe Icons](https://github.com/lobehub/lobe-icons); the brands belong to their owners, and none of them is connected with this project.
 
-I built this with Claude Code, and the tests are how I know it works.
+Built with: <a href="https://claude.com/claude-code"><img src="docs/logos/claude.png" height="24" align="middle" alt="Claude Code" title="Claude Code"></a><br>
+Tested with: <a href="https://playwright.dev"><img src="docs/logos/playwright.png" height="24" align="middle" alt="Playwright" title="Playwright"></a> <a href="https://vitest.dev"><img src="docs/logos/vitest.png" height="24" align="middle" alt="Vitest" title="Vitest"></a>
 
 MIT licence.
