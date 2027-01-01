@@ -1,4 +1,4 @@
--- Peso Tracker v0.1 schema.
+-- Bok-Bok Peso Tracker v0.1 schema.
 -- Rules (ADR-0001, ADR-0002):
 --   * money is integer centavos, never floats
 --   * every row has an owner (user_id) and RLS on every table

@@ -22,8 +22,8 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'images/*.png'],
       manifest: {
-        name: 'Peso Tracker',
-        short_name: 'Peso Tracker',
+        name: 'Bok-Bok Peso Tracker',
+        short_name: 'Bok-Bok',
         description: 'Personal expense tracker and budget allocation.',
         lang: 'en-PH',
         start_url: '/',

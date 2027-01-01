@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 import { transitions } from '@/lib/motion'
 
 /**
- * BokBok, the avocado buddy.
+ * Bok-Bok, the avocado buddy.
  *
  * Poses carry meaning — pick by moment, not by looks:
  *   wave      hello: sign-in, first-run welcome
@@ -11,9 +11,9 @@ import { transitions } from '@/lib/motion'
  *   smart     an explanation: Insights (v0.3)
  *   study     working with you: empty states, hero peek, import preview
  *   celebrate a quiet milestone ONLY: first account added, month fully allocated, import done
- *   desk      finance scene (BokBok at a desk with calculator, piggy bank, coins). Large sizes only
+ *   desk      finance scene (Bok-Bok at a desk with calculator, piggy bank, coins). Large sizes only
  *             (>= 140 px): sign-in, "no transactions yet"
- *   coins     finance scene (BokBok pointing at coins, bills and a chart). Large sizes only:
+ *   coins     finance scene (Bok-Bok pointing at coins, bills and a chart). Large sizes only:
  *             "add your first account"
  *
  * Rules: never near an expense or overspend, never on the quick-add sheet, and no idle
@@ -33,13 +33,13 @@ const SRC: Record<MascotPose, string> = {
 }
 
 const ALT: Record<MascotPose, string> = {
-  wave: 'BokBok the avocado waving hello',
-  think: 'BokBok the avocado thinking',
-  smart: 'BokBok the avocado with glasses and a bright idea',
-  study: 'BokBok the avocado holding a book and pencil',
-  celebrate: 'BokBok the avocado celebrating',
-  desk: 'BokBok the avocado at a desk with a calculator, a piggy bank and coins',
-  coins: 'BokBok the avocado pointing at coins, banknotes and a growing chart',
+  wave: 'Bok-Bok the avocado waving hello',
+  think: 'Bok-Bok the avocado thinking',
+  smart: 'Bok-Bok the avocado with glasses and a bright idea',
+  study: 'Bok-Bok the avocado holding a book and pencil',
+  celebrate: 'Bok-Bok the avocado celebrating',
+  desk: 'Bok-Bok the avocado at a desk with a calculator, a piggy bank and coins',
+  coins: 'Bok-Bok the avocado pointing at coins, banknotes and a growing chart',
 }
 
 interface Props {

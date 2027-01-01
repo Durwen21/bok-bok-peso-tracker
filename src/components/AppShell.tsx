@@ -150,7 +150,7 @@ function Shell() {
         <div className="panel flex h-full flex-col rounded-l-none rounded-r-lg p-4">
           <div className="mb-5 flex items-center gap-3 px-1">
             <img className="brand-mark" src="/images/avocado-think.png" alt="" />
-            <span className="font-display text-[19px] font-semibold text-ink">Peso Tracker</span>
+            <span className="font-display text-[19px] font-semibold leading-tight text-ink">Bok-Bok<br />Peso Tracker</span>
           </div>
           <button type="button" onClick={() => openAdd()} className="btn btn-accent mb-6 w-full">
             <Plus size={20} strokeWidth={2.25} aria-hidden="true" /> Add transaction

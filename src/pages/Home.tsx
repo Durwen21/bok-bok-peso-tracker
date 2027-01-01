@@ -20,7 +20,7 @@ function TopBar({ label }: { label: string }) {
   return (
     <div className="flex items-center gap-3">
       <img className="brand-mark" src="/images/avocado-think.png" alt="" />
-      <h1 className="mr-auto min-w-0 truncate font-display text-[18px] font-semibold text-ink">Peso Tracker</h1>
+      <h1 className="mr-auto min-w-0 truncate font-display text-[18px] font-semibold text-ink">Bok-Bok</h1>
       <span className="pill pill-apricot">{label.replace(/^([A-Za-z]{3})[A-Za-z]*/, '$1')}</span>
       <Link to="/settings" aria-label="Settings" className="icon-btn !size-11">
         <Settings size={20} strokeWidth={2} aria-hidden="true" />

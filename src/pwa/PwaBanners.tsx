@@ -39,7 +39,7 @@ export function PwaBanners() {
           <div className="w-full max-w-md rounded-lg border-2 border-raised bg-surface p-3 pl-4 shadow-[var(--clay)]">
             <div className="flex items-center gap-3">
               <Download size={20} strokeWidth={2.25} className="shrink-0 text-avo" aria-hidden="true" />
-              <p className="min-w-0 flex-1 text-sm font-bold text-ink">Install Peso Tracker on your phone for one-tap logging.</p>
+              <p className="min-w-0 flex-1 text-sm font-bold text-ink">Install Bok-Bok Peso Tracker on your phone for one-tap logging.</p>
               <button
                 type="button"
                 aria-label="Dismiss"

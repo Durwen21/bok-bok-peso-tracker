@@ -1,4 +1,6 @@
-# Peso Tracker
+# Bok-Bok Peso Tracker
+
+Bok-Bok is the avocado who keeps you company while you log your spending.
 
 An expense and budget app for one person, in Philippine pesos. It works on a phone and a computer, and every peso can be traced back to an entry.
 

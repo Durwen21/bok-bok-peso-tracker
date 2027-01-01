@@ -1,4 +1,4 @@
--- Peso Tracker v0.2: Budgets with a cadence (ADR-0006).
+-- Bok-Bok Peso Tracker v0.2: Budgets with a cadence (ADR-0006).
 -- Same rules as v0.1: integer centavos, user_id on every row, RLS on every table,
 -- client-generated ids, updated_at, soft deletes (no DELETE grant).
 

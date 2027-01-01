@@ -32,7 +32,7 @@ export function Login() {
         <div aria-hidden="true" className="absolute left-1/2 top-[6%] aspect-square w-[85%] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--avo-mid)_38%,transparent)_0%,transparent_64%)]" />
         <Mascot pose="desk" size={190} className="relative" />
       </div>
-      <h1 className="text-center font-display text-[30px] font-semibold leading-9 text-ink">Peso Tracker</h1>
+      <h1 className="text-center font-display text-[30px] font-semibold leading-9 text-ink">Bok-Bok Peso Tracker</h1>
       <p className="mt-1 text-center text-sm font-bold text-ink-2">Sign in to your ledger.</p>
 
       {!isConfigured && (

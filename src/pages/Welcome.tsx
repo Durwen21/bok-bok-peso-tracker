@@ -48,7 +48,7 @@ export function Welcome() {
       <h1 className="text-center font-display text-[30px] font-semibold leading-9 text-ink">
         {clean ? `Welcome, ${clean}!` : 'Welcome!'}
       </h1>
-      <p className="mt-1 text-center text-sm font-bold text-ink-2">I&rsquo;m BokBok. Let&rsquo;s make this ledger yours.</p>
+      <p className="mt-1 text-center text-sm font-bold text-ink-2">I&rsquo;m Bok-Bok. Let&rsquo;s make this ledger yours.</p>
 
       <form onSubmit={onSubmit} noValidate className="panel mt-6 space-y-4 p-5">
         <TextField

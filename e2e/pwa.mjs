@@ -92,7 +92,7 @@ async function run(label, viewport, mobile) {
     window.dispatchEvent(e)
   })
   await page.waitForTimeout(300)
-  const banner = page.getByText(/Install Peso Tracker on your phone/)
+  const banner = page.getByText(/Install Bok-Bok Peso Tracker on your phone/)
   if (mobile) {
     check(await banner.isVisible(), 'install banner shows on the phone')
     await page.screenshot({ path: `${SHOTS}/pwa-${viewport.width}-install-banner.png` })
